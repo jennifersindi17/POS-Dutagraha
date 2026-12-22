@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>POS Duta Graha</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#0f1b3d;background:#eef2f9}
+  main{background:#fff;border-radius:20px;padding:36px 32px;width:min(400px,100%);text-align:center;box-shadow:0 16px 48px rgba(15,27,61,.12)}
+  .logo{width:60px;height:60px;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;background:linear-gradient(135deg,#1d4ed8,#f97316)}
+  h1{margin:0 0 6px;font-size:21px}
+  p{margin:0 0 22px;color:#5b6785;font-size:14px;line-height:1.5}
+  a{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:12px}
+  a:focus-visible{outline:3px solid #f97316;outline-offset:3px}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">POS</div>
+  <h1 id="name">POS Duta Graha</h1>
+  <p id="msg" role="status">Membuka aplikasi…</p>
+  <a id="go" href="#" hidden>Buka POS</a>
+</main>
+<script>
+(function () {
+  var msg = document.getElementById('msg'), go = document.getElementById('go');
+  function fail() { msg.textContent = 'Link aplikasi belum bisa dimuat. Coba muat ulang halaman ini, atau hubungi admin toko.'; }
+  var s = document.createElement('script');
+  s.src = 'config.js?t=' + Date.now(); // selalu ambil link terbaru, bukan dari cache browser
+  s.onerror = fail;
+  s.onload = function () {
+    var c = window.POS_CONFIG || {}, base = String(c.APP_URL || '');
+    if (base.indexOf('https://script.google.com/') !== 0) return fail();
+    if (c.APP_NAME) document.title = document.getElementById('name').textContent = c.APP_NAME;
+    var url = base + location.search + location.hash;
+    go.href = url; go.hidden = false;
+    msg.textContent = 'Membuka aplikasi… Kalau tidak terbuka otomatis, klik tombol di bawah.';
+    location.replace(url);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
