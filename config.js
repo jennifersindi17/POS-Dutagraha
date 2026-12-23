@@ -1,5 +1,5 @@
 /* Dibuat otomatis oleh GitHubSync.gs. Jangan diedit manual. */
 window.POS_CONFIG = {
-  "APP_URL": "https://script.google.com/macros/s/AKfycbwly_22Mp0cnRzurt9Fr7k3rHMDqL6WQO-R3fj_yQ4FilFlJoiVE0VzP61o7LibSqToSA/exec",
+  "APP_URL": "https://script.google.com/macros/s/AKfycbxU6IvGcUP5nTMHMvm1cTkDSAbXnnmXTMua_Zzl3Wx1vlWe6kwkP4FYYrL4p3XrK1gbUQ/exec",
   "APP_NAME": "POS Duta Graha"
 };
